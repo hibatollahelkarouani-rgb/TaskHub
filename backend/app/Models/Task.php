@@ -11,4 +11,8 @@ class Task extends Model
         public function project()  { return $this->belongsTo(Project::class); }
         public function assignee() { return $this->belongsTo(User::class, 'assigned_to'); }
         public function comments() { return $this->hasMany(Comment::class); }
+        protected function casts(): array
+        {
+            return ['due_date' => 'date'];
+        }
 }
