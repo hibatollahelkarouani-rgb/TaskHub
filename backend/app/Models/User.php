@@ -27,4 +27,8 @@ class User extends Authenticatable
     public function ownedProjects() { return $this->hasMany(Project::class, 'owner_id'); }
     public function projects()      { return $this->belongsToMany(Project::class); }
     public function assignedTasks() { return $this->hasMany(Task::class, 'assigned_to'); }
+    public function isAdmin(): bool
+    {
+         return $this->role === 'admin';
+    }  
 }
