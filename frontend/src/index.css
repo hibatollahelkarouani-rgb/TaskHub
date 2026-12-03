@@ -1,1 +1,64 @@
 @import "tailwindcss";
+
+@keyframes floatOrb {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(35px, -45px) scale(1.08);
+  }
+  66% {
+    transform: translate(-25px, 25px) scale(0.95);
+  }
+}
+
+.animate-orb-slow {
+  animation: floatOrb 10s ease-in-out infinite;
+}
+
+.animate-orb-reverse {
+  animation: floatOrb 13s ease-in-out infinite reverse;
+}
+
+
+button, a, select {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+select:hover:not(:disabled) {
+  background-color: #eef2ff;
+  border-color: #6366f1;
+  color: #4338ca;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+}
+
+button[class*="bg-white"]:hover:not(:disabled),
+button[class*="bg-slate-50"]:hover:not(:disabled) {
+  background-color: #eef2ff;
+  border-color: #6366f1;
+  color: #4338ca;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+}
+
+
+button[class*="bg-indigo-600"],
+a[class*="bg-indigo-600"],
+.btn-magic {
+  background-image: linear-gradient(to right, #4f46e5, #7c3aed, #d946ef);
+  background-size: 200% auto;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+}
+
+button[class*="bg-indigo-600"]:hover:not(:disabled),
+a[class*="bg-indigo-600"]:hover,
+.btn-magic:hover:not(:disabled) {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(217, 70, 239, 0.35);
+}
