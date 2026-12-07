@@ -1,0 +1,36 @@
+export const dict = {
+  fr: {
+    eyebrow: '01 — PLATEFORME COLLABORATIVE',
+    titleA: 'Orchestrez vos',
+    titleB: 'projets.',
+    subtitle:
+      'Une interface rapide pensée pour les équipes techniques : planification claire, tableau Kanban glisser-déposer et gouvernance stricte des accès.',
+    ctaStart: 'COMMENCER',
+    ctaDash: 'DASHBOARD',
+    ctaExplore: 'Découvrir l’architecture',
+    menu: 'MENU',
+    secTitleA: 'Cinq piliers,',
+    secTitleB: 'zéro friction.',
+    secTag: '02 — CAPACITÉS SYSTÈME',
+    hint: 'Glissez une carte entre les colonnes',
+    addPlaceholder: 'Nouvelle tâche rapide...',
+    shortcut: 'RACCOURCIS',
+  },
+  en: {
+    eyebrow: '01 — COLLABORATIVE WORKSPACE',
+    titleA: 'Orchestrate your',
+    titleB: 'projects.',
+    subtitle:
+      'A fast workspace engineered for product teams: structured planning, native drag-and-drop Kanban boards, and strict role-based security.',
+    ctaStart: 'GET STARTED',
+    ctaDash: 'DASHBOARD',
+    ctaExplore: 'Explore architecture',
+    menu: 'MENU',
+    secTitleA: 'Five pillars,',
+    secTitleB: 'zero friction.',
+    secTag: '02 — SYSTEM CAPABILITIES',
+    hint: 'Drag any card across columns',
+    addPlaceholder: 'Add a quick task...',
+    shortcut: 'SHORTCUTS',
+  },
+};

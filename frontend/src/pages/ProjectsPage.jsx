@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import api from '../api/axios';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
@@ -16,7 +17,22 @@ import {
   Users,
   CheckSquare,
   Loader2,
+  Sparkles,
 } from 'lucide-react';
+
+const gridVariants = {
+  hidden: { opacity: 0 },
+  show: { opacity: 1, transition: { staggerChildren: 0.07 } },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 18 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { type: 'spring', stiffness: 300, damping: 24 },
+  },
+};
 
 export default function ProjectsPage() {
   const { user } = useAuth();
@@ -28,18 +44,15 @@ export default function ProjectsPage() {
   const [page, setPage] = useState(1);
   const [pagination, setPagination] = useState({ currentPage: 1, lastPage: 1 });
 
-  // Modal Créer / Modifier
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProject, setEditingProject] = useState(null);
   const [form, setForm] = useState({ name: '', description: '', status: 'active' });
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState(false);
 
-  
   const [projectToDelete, setProjectToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
 
- 
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedSearch(search);
@@ -58,7 +71,6 @@ export default function ProjectsPage() {
         },
       });
 
-      
       const data = res.data?.data || res.data;
       const meta = res.data?.meta || res.data;
 
@@ -134,11 +146,11 @@ export default function ProjectsPage() {
       setProjectToDelete(null);
       fetchProjects();
     } catch (err) {
-      if (err.response?.status === 403) {
-        toast.error("Seul le propriétaire ou l'admin peut supprimer ce projet.");
-      } else {
-        toast.error('Erreur lors de la suppression.');
-      }
+      toast.error(
+        err.response?.status === 403
+          ? "Seul le propriétaire ou l'admin peut supprimer ce projet."
+          : 'Erreur lors de la suppression.'
+      );
     } finally {
       setDeleting(false);
     }
@@ -151,25 +163,36 @@ export default function ProjectsPage() {
 
   return (
     <div className="space-y-6">
-      
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <motion.div
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="flex flex-col gap-4 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:flex-row sm:items-center sm:justify-between"
+      >
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Projets</h1>
+          <div className="mb-1 inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700">
+            <Sparkles className="h-3 w-3" />
+            Espaces de travail
+          </div>
+          <h1 className="font-editorial text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            Projets
+          </h1>
           <p className="mt-1 text-sm text-slate-500">
-            Gérez vos projets d'équipe et suivez l'avancement des tâches.
+            Recherchez, créez et pilotez vos équipes.
           </p>
         </div>
 
-        <button
+        <motion.button
+          type="button"
+          whileHover={{ y: -3, scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
           onClick={openCreateModal}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-violet-600"
         >
           <Plus className="h-4 w-4" />
           Nouveau projet
-        </button>
-      </div>
+        </motion.button>
+      </motion.div>
 
-     
       <div className="relative max-w-md">
         <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
         <input
@@ -181,7 +204,6 @@ export default function ProjectsPage() {
         />
       </div>
 
-      
       {loading ? (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {[...Array(6)].map((_, i) => (
@@ -189,7 +211,11 @@ export default function ProjectsPage() {
           ))}
         </div>
       ) : projects.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center"
+        >
           <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
             <FolderKanban className="h-6 w-6" />
           </div>
@@ -200,33 +226,44 @@ export default function ProjectsPage() {
               : "Commencez par créer votre premier projet d'équipe."}
           </p>
           {!debouncedSearch && (
-            <button
+            <motion.button
+              type="button"
+              whileHover={{ y: -3, scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
               onClick={openCreateModal}
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-600"
             >
               <Plus className="h-4 w-4" />
               Créer un projet
-            </button>
+            </motion.button>
           )}
-        </div>
+        </motion.div>
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <motion.div
+            key={`${page}-${debouncedSearch}-${projects.length}`}
+            variants={gridVariants}
+            initial="hidden"
+            animate="show"
+            className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
+          >
             {projects.map((project) => (
-              <div
+              <motion.div
                 key={project.id}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-indigo-200 hover:shadow-md"
+                variants={cardVariants}
+                whileHover={{ y: -6, scale: 1.01 }}
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-100/60"
               >
                 <div>
                   <div className="mb-3 flex items-start justify-between gap-2">
                     <ProjectStatusBadge status={project.status} />
 
                     {canManage(project) && (
-                      <div className="flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition">
+                      <div className="flex items-center gap-1 opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100">
                         <button
                           onClick={() => openEditModal(project)}
                           title="Modifier"
-                          className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-indigo-600"
+                          className="rounded-lg p-1.5 text-slate-400 hover:bg-indigo-50 hover:text-indigo-600"
                         >
                           <Pencil className="h-4 w-4" />
                         </button>
@@ -268,20 +305,20 @@ export default function ProjectsPage() {
                       </span>
                     )}
                     {project.owner?.name && (
-                      <span className="truncate max-w-[110px]">Par {project.owner.name}</span>
+                      <span className="max-w-[110px] truncate">Par {project.owner.name}</span>
                     )}
                   </div>
 
                   <Link
                     to={`/projects/${project.id}`}
-                    className="inline-flex items-center gap-1 font-semibold text-indigo-600 hover:text-indigo-500"
+                    className="inline-flex items-center gap-1 font-semibold text-indigo-600 hover:text-violet-600"
                   >
-                    Ouvrir <ArrowRight className="h-3.5 w-3.5" />
+                    Ouvrir <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
 
           <Pagination
             currentPage={pagination.currentPage}
@@ -291,7 +328,6 @@ export default function ProjectsPage() {
         </>
       )}
 
-     
       <Modal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
@@ -307,7 +343,9 @@ export default function ProjectsPage() {
               placeholder="Ex: Refonte Site Web"
               required
               className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none focus:ring-2 ${
-                errors.name ? 'border-rose-400 focus:ring-rose-200' : 'border-slate-200 focus:border-indigo-500 focus:ring-indigo-100'
+                errors.name
+                  ? 'border-rose-400 focus:ring-rose-200'
+                  : 'border-slate-200 focus:border-indigo-500 focus:ring-indigo-100'
               }`}
             />
             {errors.name && <p className="mt-1 text-xs text-rose-600">{errors.name[0]}</p>}
@@ -321,7 +359,9 @@ export default function ProjectsPage() {
               onChange={(e) => setForm({ ...form, description: e.target.value })}
               placeholder="Objectifs du projet..."
               className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none focus:ring-2 ${
-                errors.description ? 'border-rose-400 focus:ring-rose-200' : 'border-slate-200 focus:border-indigo-500 focus:ring-indigo-100'
+                errors.description
+                  ? 'border-rose-400 focus:ring-rose-200'
+                  : 'border-slate-200 focus:border-indigo-500 focus:ring-indigo-100'
               }`}
             />
             {errors.description && <p className="mt-1 text-xs text-rose-600">{errors.description[0]}</p>}
@@ -352,7 +392,7 @@ export default function ProjectsPage() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-600 disabled:opacity-60"
             >
               {saving && <Loader2 className="h-4 w-4 animate-spin" />}
               {editingProject ? 'Enregistrer' : 'Créer le projet'}
@@ -361,7 +401,6 @@ export default function ProjectsPage() {
         </form>
       </Modal>
 
-      
       <Modal
         isOpen={!!projectToDelete}
         onClose={() => setProjectToDelete(null)}
